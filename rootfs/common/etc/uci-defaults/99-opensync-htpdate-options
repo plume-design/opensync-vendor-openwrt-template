@@ -1,0 +1,15 @@
+# htpdate doesn't retry after network is updated
+# and the default minimum retry time is 30 minutes.
+#
+# Setting the minimum retry time to 5 seconds
+# means it will update the system clock much
+# faster after cold boot.
+uci delete htpdate.htpdate.option
+uci delete htpdate.htpdate.server
+uci add_list htpdate.htpdate.option='-s'
+uci add_list htpdate.htpdate.option='-m 5'
+uci add_list htpdate.htpdate.option='-M 7200'
+uci add_list htpdate.htpdate.option='-a'
+uci add_list htpdate.htpdate.option='-t'
+uci add_list htpdate.htpdate.server='time-dualstack.plumenet.io'
+uci commit htpdate

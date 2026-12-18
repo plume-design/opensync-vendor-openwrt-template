@@ -15,15 +15,14 @@
 #
 # Other interfaces are not pulled into MLD groups, and are
 # kept as single-link MLOs, because:
-#  - backhauls: IPs subnet clash risk, needs research
 #  - aux: used for WPA2 compat
 #
 # Each group can be 1-16. 0 means "single-link MLD
 # autogroup". Do not use 17+. Typically each column below
 # should share a distinct number, or 0.
 #
-/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b0.dat set MldGroup "0;0;0;1;0;0;2;0"
-/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b1.dat set MldGroup "0;0;0;1;0;0;2;0"
-/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b2.dat set MldGroup "0;0;0;1;0;0;2;0"
+/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b0.dat set MldGroup "0;3;4;1;0;0;2;0"
+/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b1.dat set MldGroup "0;3;4;1;0;0;2;0"
+/usr/bin/datconf -f /etc/wireless/mediatek/mt7990.b2.dat set MldGroup "0;3;4;1;0;0;2;0"
 
 exit 0

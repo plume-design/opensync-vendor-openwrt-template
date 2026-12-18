@@ -1,0 +1,25 @@
+#!/bin/sh /etc/rc.common
+
+START=24
+
+start() {
+    . /var/etc/environment 2>/dev/null || . /etc/environment 2>/dev/null || return 0
+
+    [ -z "$MANUFACTUREROUI" ] && return 0
+    [ -z "$SERIALNUMBER" ] && return 0
+
+    ENDPOINT="os::${MANUFACTUREROUI}-${SERIALNUMBER}"
+    RESET_FILE="/etc/config/obuspa_param_reset.txt"
+
+    # Check if already set correctly
+    grep -q "^Device.LocalAgent.EndpointID \"${ENDPOINT}\"" "$RESET_FILE" 2>/dev/null && return 0
+
+    # Remove any existing EndpointID line and add correct one
+    sed -i '/^#*Device.LocalAgent.EndpointID /d' "$RESET_FILE"
+    echo "Device.LocalAgent.EndpointID \"${ENDPOINT}\"" >> "$RESET_FILE"
+
+    # Remove stale DB to force re-read on next obuspa start
+    rm -f /etc/obuspa.db
+
+    logger -t obuspa-endpoint "Set EndpointID to ${ENDPOINT}"
+}

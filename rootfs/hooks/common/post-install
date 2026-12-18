@@ -49,10 +49,18 @@ if [ ! -e "${ROOTFS}/etc/${RCD_TARGET_DIR}" ]; then
 fi
 
 # enable opensync
-service_enable opensync
+if [ "$CONFIG_RUN_IN_LXC" = "y" ]; then
+    service_disable opensync
+    service_enable lxc_opensync
+else
+    service_enable opensync
+fi
 
 # enable debugnet service for management network
 service_enable debugnet
 
 # enable healthcheck service for checking system health
-service_enable healthcheck
+if [ -e "${ROOTFS}/etc/init.d/healthcheck" ]; then
+    service_enable healthcheck
+fi
+
